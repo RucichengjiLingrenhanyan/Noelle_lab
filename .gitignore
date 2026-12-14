@@ -1,0 +1,7 @@
+cache/
+*.zip
+*.pmx
+*.img
+mesh
+material.json
+node_modules/

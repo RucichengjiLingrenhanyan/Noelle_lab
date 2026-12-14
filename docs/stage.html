@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>诺艾尔 · Noelle | 角色图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8e7;background:#09232d radial-gradient(ellipse at 50% 43%,#539790 0%,#22565c 37%,#0f333e 65%,#071d29 100%);overflow:hidden;font:14px Arial,"Microsoft Yahei",sans-serif;height:100dvh;user-select:none}
+canvas, #stars{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#model{cursor:grab}#model:active{cursor:grabbing}
+header,section,aside,footer,nav,#msg{position:absolute}header{top:4%;left:4%;display:flex;align-items:center;gap:12px;letter-spacing:4px;font-weight:bold;color:#f9e5be}header svg{width:33px}
+section{transition:opacity .25s;top:34%;left:7%;pointer-events:none}small{color:#aed3cd;letter-spacing:3px;font-size:12px}h1{font:normal clamp(34px,5vw,86px) Georgia,"Times New Roman",serif;margin:9px 0 0;letter-spacing:1px}h2{font:normal 26px serif;letter-spacing:7px;margin:6px 0 14px}b{font-size:21px;letter-spacing:5px;color:#ffce76;text-shadow:0 0 13px #ffc76b70}
+aside{right:4%;top:50%;transform:translateY(-50%);display:grid;gap:11px}
+button{font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:40px;background:transparent;border:1px solid transparent;padding:10px 17px;transition:.2s}
+aside button{padding:0;height:46px;width:46px;border-color:#f4e3bc55;background:#09273299}
+svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+button:hover{background:#ffffff26;border-color:#f4e3bc}
+button.on{color:#19353b;background:#f7e7c7;box-shadow:0 0 15px #f8cd7633}
+nav,footer,#msg{left:50%;transform:translateX(-50%);white-space:nowrap}
+nav{bottom:6%;background:#09222edf;border:1px solid #eeddb962;display:flex;border-radius:44px;padding:6px;box-shadow:0 9px 30px #061c2877}
+footer{text-shadow:0 1px 3px #001b24,0 0 6px #001b24;bottom:2%;color:#b3cacc;font-size:12px;letter-spacing:1px}
+#msg{top:48%;padding:12px;background:#102b36;border-radius:18px}
+aside button:before{content:attr(title);position:absolute;right:56px;white-space:nowrap;opacity:0;pointer-events:none;background:#0d2737;padding:6px 12px;border-radius:12px}
+aside button:hover:before{opacity:1}
+@media(max-width:740px){header{display:none}section{top:3%;left:5%}small,b{display:none}h2{font-size:17px;margin:0}h1{font-size:25px;margin:0 0 3px}nav{bottom:5%;width:min(94%,400px)}nav button{flex:1;flex-direction:column;padding:6px 0;font-size:12px;gap:3px}aside{right:2%;gap:7px}aside button{width:36px;height:36px}footer{font-size:10px;bottom:1.5%}aside button:before{display:none}}
+@media(max-height:690px){nav{bottom:3%}footer{display:none}}@media(max-height:550px){footer,header{display:none}nav{bottom:1%;padding:2px}nav button{flex-direction:row;padding:5px}aside{grid-template-columns:1fr 1fr}section{top:20%}}
+#msg{text-align:center;max-width:96vw;white-space:normal}#msg a{color:#f7e7c7}#msg input{max-width:100%}
+#actions{position:absolute;left:4%;bottom:17%;display:flex;flex-wrap:wrap;gap:6px;max-width:205px}
+#actions button{background:#092934de;border-color:#f6e6ba70;padding:9px 14px;font-size:14px}
+#actions .on{background:#f4e7c9;color:#14343b}
+#actions button:hover{border-color:white}
+#actions button:disabled{opacity:.6}
+@media(max-width:920px),(max-height:620px){
+#actions{top:2%;bottom:auto;left:auto;right:3%;justify-content:flex-end;max-width:254px}
+#actions button{padding:6px 10px}
+section{left:4%}header{display:none}}
+@media(max-width:700px),(max-height:520px){
+#actions{display:grid;grid-template-columns:repeat(2,1fr);left:2%;right:auto;top:50%;transform:translateY(-50%);width:auto;gap:5px}
+#actions button{font-size:14px;padding:7px 9px;grid-column:1;background:#092934a6}
+section{top:2%}h1{font-size:24px}small,b{display:none}}
+@media(max-height:485px){#actions{grid-template-columns:repeat(2,auto)}#actions button{grid-column:auto}}
+header,section{display:none}
+#actions{left:4%;top:60%;bottom:auto}
+@media(max-width:920px),(max-height:620px){#actions{left:2%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:auto;right:auto;width:auto}#actions button{padding:7px 10px}}
+@media(max-height:485px){#actions{grid-template-columns:repeat(2,auto)}}
+nav{bottom:4%}footer{bottom:1%}
+</style>
+<canvas id="stars"></canvas><canvas id="model"></canvas>
+<header><svg viewBox="0 0 36 36"><path d="M18 1L35 18 18 35 1 18Z M18 7L21 15 29 18 21 21 18 29 15 21 7 18 15 15Z" /></svg>角色图鉴</header>
+<section><small>蒙德 · 西风骑士团</small><h1>Noelle</h1><h2>诺艾尔</h2><b>★★★★</b></section>
+<div id="actions"><button id="wave">挥手</button><button id="bow">行礼</button><button id="look" class="on">注视</button><button id="hair" class="on">物理</button><button id="light" class="on">光影</button><button id="old" title="切换上一版材质和光照">旧版</button><button id="pause">暂停</button></div><aside></aside><nav></nav><footer></footer><div id="msg">正在加载模型…</div>
+<script src="catalog.js"></script><script src="parse.js"></script><script src="model.js"></script><script src="app.js"></script></html>

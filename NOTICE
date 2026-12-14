@@ -23,3 +23,10 @@ with their respective copyright holders.
 
 Noelle viewer: changes to the camera and controls, browser PMX loader,
 morph mixing and WebGL2 renderer. Original Robin assets are not included.
+
+Noelle_lab — multi-character PMX viewer.
+Character models and textures © miHoYo. MMD credits per release:
+Noelle — 神帝宇. Odette — 观海. Grace — 观海子. Feixiao and Robin — 流云景.
+Only rendered views and the viewer are hosted here. Model archives and source
+textures are not distributed. Character imagery is not Apache-licensed.
+Original Robin in C © maracchi-konoenmuda and contributors, linked separately.

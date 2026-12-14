@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星轨 · 角色图鉴</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#539790,#22565c 37%,#0f333e 65%,#071d29);color:#fff6da;font:14px Arial,"Microsoft YaHei",sans-serif;height:100dvh;overflow:hidden}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:1px solid #f9e9c25c;background:#102e39d9;border-radius:28px;padding:9px 16px}button:hover,a:hover{color:white;border-color:#fff}iframe,#stage{position:absolute;inset:0;width:100%;height:100%;border:0}
+header{position:absolute;top:3%;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+#brand{font:bold 18px serif;letter-spacing:4px}#brand span{color:#f7d88e;font-size:25px}
+#cast{display:flex;gap:6px;background:#0a2734cc;border:1px solid #edd8a85e;padding:5px;border-radius:42px}
+#cast button{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-color:transparent;background:transparent}
+#cast img{border-radius:50%;width:35px;height:35px;background:#748f92}
+#cast button[aria-current=true]{color:#183338;background:#f4e5c4}
+#cast button:hover{border-color:#edd8a8}
+#title{position:absolute;left:4%;top:29%;pointer-events:none;text-shadow:0 2px 14px #0b253e99}
+h1{font:normal clamp(42px,5.1vw,80px) Georgia,serif;margin:10px 0 0}h2{font:normal 26px serif;letter-spacing:6px;margin:5px 0 14px}small{color:#bbd9d3;letter-spacing:3px}#compare{pointer-events:auto;border-bottom:1px solid #dbbb83;padding-bottom:3px}
+#panel{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#092531eb;border:1px solid #f7ddab6b;border-radius:24px;padding:15px;text-align:center;width:min(94%,480px);line-height:1.7}
+#panel p{margin:0 0 8px}#panel a{margin:10px;border-bottom:1px solid}#panel button{background:#f4e5c4;color:#19353b}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none;user-select:none;cursor:grab}
+@media(max-width:920px),(max-height:620px){#brand,#title{display:none}header{justify-content:center;gap:10px;top:1%}#compare{position:fixed;bottom:11%;right:3%;font-size:12px}#title:has(#compare:not([hidden])){display:block}#title>*:not(a){display:none}}
+@media(max-width:690px){#cast{gap:2px;padding:3px}#cast button{padding:3px 5px;gap:2px;font-size:12px;flex-direction:column}#cast img{width:27px;height:27px}header{left:1%;right:1%;gap:6px}#import{font-size:12px;padding:7px;max-width:48px}}
+main{position:absolute;inset:0}
+#split{position:absolute;left:4%;top:calc(29% + clamp(180px,14vw,230px))}
+#split[hidden]{display:none}
+#original{display:none}
+.dual main{right:50%}
+.dual #original{display:block;position:absolute;left:50%;width:50%;height:100%;border-left:1px solid #eddbb4}
+.dual #title,.dual #brand{display:none}
+.dual header{justify-content:center;top:2%}
+.dual #import{display:none}
+.dual #split{top:auto;bottom:3%;left:50%;transform:translateX(-50%)}
+#poster{height:88%;width:100%;top:2%}
+#panel{bottom:2%;padding:10px 12px;font-size:14px}
+#panel p{margin-bottom:4px}
+@media(max-aspect-ratio:1/1){#poster{object-fit:cover;top:4%;height:83%}}
+@media(max-width:1120px),(max-height:780px){#split{display:none}#compare{position:fixed;top:15%;left:4%;bottom:auto;right:auto;font-size:12px}}
+@media(max-width:740px){#compare{top:11%;left:2%}#panel{bottom:1%;font-size:13px}#poster{height:79%;top:7%}}
+@media(max-height:490px){#panel{left:auto;right:1%;width:210px;transform:none}#panel a{display:block}#compare{top:24%}}
+</style>
+<main><div id="stage"></div>
+<img id="poster" draggable="false" alt="" hidden>
+<div id="title"><small></small><h1></h1><h2></h2><a id="compare" hidden href="https://maracchi-konoenmuda.github.io/12-11-2026-Robin-in-C/" target="_blank" rel="noopener">查看 Robin in C 原版 ↗</a></div>
+<header><div id="brand"><span>✧</span> 角色图鉴</div><div id="cast"></div><button id="import">导入 ZIP</button></header>
+<div id="panel"><p id="status" role="status"></p><div id="choices" hidden><a target="_blank" rel="noopener">获取模型</a><button>选择本地 ZIP</button></div></div>
+<input type="file" multiple accept=".zip" hidden>
+</main><div id="original"></div><button id="split" hidden>左右对比</button>
+<script src="catalog.js"></script><script src="model.js"></script><script src="gallery.js"></script></html>
