@@ -1,4 +1,5 @@
-const $=s=>document.querySelector(s),canvas=$('#model'),gl=canvas.getContext('webgl2',{antialias:true,alpha:true})
+const motionMode=new URLSearchParams(location.search).get('mode')==='motion'
+const $=s=>document.querySelector(s),canvas=$('#model'),gl=motionMode?null:canvas.getContext('webgl2',{antialias:true,alpha:true})
 const gpu=gl?.getExtension('WEBGL_debug_renderer_info')
 const slow=!!(gpu&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL)))
 const eyes=['M8 10v1m8-1v1M9 15h6','M6 11q2-4 4 0m4 0q2-4 4 0M8 14q4 6 8 0','M7 10v1m7 0 3-1M9 15q4 3 7-1','M7 9v2m10-2v2M10 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0','M6 9l4 2m4 0 4-2M9 16q3-2 6 0']
@@ -65,7 +66,7 @@ async function start(){
  if(!gl)throw Error('需要启用 WebGL 2')
  const id=location.hash.slice(1)
  const [wasm,obj]=await Promise.all([
- fetch('view.wasm').then(r=>r.arrayBuffer()).then(a=>WebAssembly.instantiate(a,{env:Math})),
+ fetch('view.wasm?v=2').then(r=>r.arrayBuffer()).then(a=>WebAssembly.instantiate(a,{env:Math})),
  decode(await parent.getArchive(id),id)])
  const {N,vertices:raw,indices,parts:materials,images,skin,rig,groups,ids,focus,delta,cap}=obj
  const C=wasm.instance.exports,mem=C.memory.buffer
@@ -335,4 +336,5 @@ async function start(){
  }
  $('#msg').hidden=true;frame(performance.now());parent.loaded(id)
 }
-start().catch(e=>{console.error(e);if(parent!==window)parent.loadFailed(e.message,location.hash.slice(1))})
+if(motionMode) startMotion()
+else start().catch(e=>{console.error(e);if(parent!==window)parent.loadFailed(e.message,location.hash.slice(1))})

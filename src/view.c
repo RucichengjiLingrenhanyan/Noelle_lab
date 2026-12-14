@@ -5,9 +5,9 @@ __attribute__((import_module("env"),import_name("pow"))) double pow(double,doubl
 #define N 73000
 static int count;
 static float faceHeight,faceDepth,closeDist;
-float mesh[N][8],delta[5][N][3],M[16];
+float mesh[N][8],delta[5*N][3],M[16];
 __attribute__((export_name("base"))) float* base(){return mesh[0];}
-__attribute__((export_name("shapes"))) float* shapes(){return delta[0][0];}
+__attribute__((export_name("shapes"))) float* shapes(){return delta[0];}
 #include "motion.h"
 __attribute__((export_name("camera"))) float* camera(double yw,double p,double z,double panx,double pany,double aspect){
  double df=34.3,dc=closeDist;

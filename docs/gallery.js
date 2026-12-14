@@ -74,8 +74,8 @@ async function select(id){
  try{
   let file=memory.get(id)||await saved(id).catch(()=>null)
   if(signal.aborted)return
-  if(!file){
-   if(!url.endsWith('.zip'))return loadFailed('导入'+cn+'原版 ZIP 开启实时 3D')
+  const motion=!file&&!url.endsWith('.zip')
+  if(!file&&!motion){
    const response=await fetch(url,{referrerPolicy:'no-referrer',signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])})
    if(!response.ok)throw Error('网络不可用')
    const data=await response.arrayBuffer()
@@ -85,10 +85,10 @@ async function select(id){
    }else file=new Blob([data])
   }
   if(signal.aborted)return
-  memory.set(id,file)
+  if(file)memory.set(id,file)
   const frame=document.createElement('iframe')
-  frame.title=cn+' · 3D';frame.allowFullscreen=true;frame.style.opacity='0'
-  frame.src='stage.html#'+id;el('#stage').replaceChildren(frame)
+  frame.title=cn+(motion?' · 多角度动画':' · 3D');frame.allowFullscreen=true;frame.style.opacity='0'
+  frame.src='stage.html?v=2'+(motion?'&mode=motion':'')+'#'+id;el('#stage').replaceChildren(frame)
  }catch(e){if(!signal.aborted)loadFailed('自动加载失败，请导入本地 ZIP')}
 }
 for(const [id,[name]] of Object.entries(info)){

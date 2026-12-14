@@ -98,7 +98,7 @@ EXPORT("deform") float* deform(float blink,float a,float b,float c,float d){
   float pt[3];
   for(int j=0;j<3;j++){
    pt[j]=mesh[i][j];
-   for(int k=0;k<5;k++)pt[j]+=delta[k][i][j]*w[k];
+   for(int k=0;k<5;k++)pt[j]+=delta[k*count+i][j]*w[k];
    outv[i][j]=outv[i][j+3]=0;
   }
   for(int k=0;k<8;k+=2){

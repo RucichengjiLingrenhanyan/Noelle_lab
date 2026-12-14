@@ -7,9 +7,9 @@
 |角色|配布来源|进入实时模式|
 |---|---|---|
 |[诺艾尔](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#noelle)|[原版 ZIP](https://activity.hdslb.com/blackboard/static/20240621/d32c2bb79f59192cb072d7bf79b61c6d/ULlGITsyJm.zip)|自动加载或导入|
-|[奥黛塔](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#odette)|[原神](https://www.aplaybox.com/details/model/rYV8y6Ai3yyZ)|导入原版 ZIP|
+|[奥黛塔](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#odette)|[原神](https://www.aplaybox.com/details/model/rYV8y6Ai3yyZ)|自动加载多角度动画，导入原版 ZIP 可启用实时 3D|
 |[飞霄](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#feixiao)|[崩坏：星穹铁道](https://www.aplaybox.com/details/model/nVopm9KX3HKQ)|默认外套版，自动加载或导入|
-|[格莉丝](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#grace)|[绝区零](https://www.aplaybox.com/details/model/BowfeY5JQE7v)|导入原版 ZIP|
+|[格莉丝](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#grace)|[绝区零](https://www.aplaybox.com/details/model/BowfeY5JQE7v)|自动加载多角度动画，导入原版 ZIP 可启用实时 3D|
 |[知更鸟](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#robin)|[崩坏：星穹铁道](https://www.aplaybox.com/details/model/ZBeEOboYGD6z)|自动加载或导入|
 
 ## 文件与隐私
@@ -26,3 +26,7 @@
 - docs/views 仅包含渲染图。原始 PMX、贴图与模型包不在仓库内。
 
 项目沿用 [Robin in C](https://github.com/maracchi-konoenmuda/12-11-2026-Robin-in-C) 的部分相机及交互代码，详见 LICENSE 和 NOTICE。角色及美术作品版权归原权利人，遵守各配布包规则，禁止二次配布和商业使用。
+
+### 多角度动画
+
+奥黛塔和格莉丝首次访问会自动显示预渲染的待机动画。左右拖动可查看 48 个水平视角，支持缩放、平移、自动旋转、五种正面表情、挥手和行礼。动作会回到正面，旋转时切换为静态姿势。docs/motion.js 只读取 docs/motion 下的 WebP 渲染画面。完整骨骼、俯仰、注视、物理和光照调节需导入对应 ZIP，浏览器保留缓存后会优先加载实时模式。
