@@ -21,7 +21,7 @@
 
 - [诺艾尔 · Cyan小萌新](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#cyan) 与 [诺艾尔 · happiness](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#happy) 分别读取各自 PMX。基础贴图相同，happiness 版使用附带的头发与身体光照贴图控制明暗及高光。原模型编辑为神帝宇。
 - [知更鸟 · 绝区零常服](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#zzz) 和 [知更鸟 · 绝区零皮肤](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#skin) 来自[绝区零配布包](https://www.aplaybox.com/details/model/K2q20MtF0YNd)，模型编辑为杏子酱Kyouko。
-- [知更鸟 · 盐汽水的猫咪](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#salt) 来自[修复版](https://www.aplaybox.com/details/model/I4OFEhRc7dKa)。交互画面使用修复版 PMX 及修订后的脸、肌肤、头发贴图，采用本站着色器。
+- [知更鸟 · 盐汽水的猫咪](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#salt) 来自[修复版](https://www.aplaybox.com/details/model/I4OFEhRc7dKa)。交互画面使用修复版 PMX 及修订后的脸、肌肤、头发贴图，采用本站着色器。点击「Blender」查看工程全身和面部静帧。使用 Blender 4.3 EEVEE 重新布置镜头和手臂姿态，关闭 MMD 预览描边，并调整头发 UV 与高光节点以消除异常黄块。
 - 模型版权归 miHoYo 所有。本项目用于非商业渲染学习，未发布原始模型或贴图。
 
 FBX 版用 Blender 提取骨骼姿势、表情与网格，使用本项目着色器渲染，省略独立的大翅膀与武器。网页只分发渲染结果。

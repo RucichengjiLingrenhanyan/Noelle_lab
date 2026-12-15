@@ -19,6 +19,12 @@ for(const [base,options] of Object.entries(variants)){
 }
 const versions=el('#versions'),board=el('#board')
 versions.onchange=()=>location.hash=versions.value
+function showRenders(){
+ const dialog=el('#renders')
+ for(const img of dialog.querySelectorAll('img'))if(!img.hasAttribute('src'))img.src='motion/salt/'+img.dataset.file
+ dialog.showModal()
+}
+el('#renders button').onclick=()=>el('#renders').close()
 function updateVersions(base,id){
  const group=variants[base]
  el('#switcher').hidden=!group
@@ -107,7 +113,7 @@ function loaded(id){
 async function getArchive(id){return memory.get(id).arrayBuffer()}
 async function select(id){
  if(!Object.hasOwn(info,id))id='noelle'
- board.close()
+ board.close();el('#renders').close()
  const base=family[id]||id,robin=base==='robin'
  compare(false);el("#split").hidden=!robin
  updateVersions(base,id)
@@ -138,7 +144,7 @@ async function select(id){
   if(file)memory.set(id,file)
   const frame=document.createElement('iframe')
   frame.title=cn+(motion?' · 多角度动画':' · 3D');frame.allowFullscreen=true;frame.style.opacity='0'
-  frame.src='stage.html?v=4'+(motion?'&mode=motion':'')+'#'+id;el('#stage').replaceChildren(frame)
+  frame.src='stage.html?v=5'+(motion?'&mode=motion':'')+'#'+id;el('#stage').replaceChildren(frame)
  }catch(e){if(!signal.aborted)loadFailed('自动加载失败，请导入本地 ZIP')}
 }
 for(const [id,[name]] of Object.entries(info)){

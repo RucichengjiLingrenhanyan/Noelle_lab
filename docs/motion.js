@@ -7,6 +7,13 @@ function startMotion(){
  if(id==='odette'||id==='grace')badge.title='导入原版 ZIP 可启用实时 3D'
  for(const key of ['look','hair','light','old','pause'])$('#'+key).remove()
  $('#actions').prepend(badge)
+ if(id==='salt'){
+  const button=document.createElement('button')
+  button.id='studio';button.textContent='Blender';button.title='查看 Blender 工程渲染'
+  $('#actions').append(button)
+  button.onclick=()=>parent.showRenders()
+
+ }
  $('#msg').hidden=true
  onresize=resize;resize()
  let shown=null,request=0,displayed=0,angle=0,size=1,x=0,y=0,timer,mode=''

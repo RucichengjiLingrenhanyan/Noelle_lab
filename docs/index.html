@@ -58,7 +58,19 @@ main{position:absolute;inset:0}
 #board{padding:16px 10px}#boardTitle{font-size:16px}#dismiss{top:10px;right:10px;padding:6px 12px}
 #poses button{padding:7px 11px}#grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}#grid img{height:28vh}#grid.faces img{height:21vh}#grid button{font-size:12px;padding-bottom:9px}}
 @media(max-height:520px){#switcher{top:22%;flex-direction:row}#compare{top:21%}}
+#renders{width:min(1050px,94vw);color:#fff6da;background:radial-gradient(ellipse at 50% 36%,#215960,#0a222e);border:1px solid #edd8a864;border-radius:24px;padding:18px}
+#renders::backdrop{background:#03151cc9;backdrop-filter:blur(9px)}
+#renders button{float:right;border-color:#edd8a864;padding:6px 14px}
+#renders strong{font-size:17px;line-height:34px}
+#renders div{display:grid;grid-template-columns:38% 62%;align-items:center}
+#renders img{width:100%;height:min(70vh,60vw);object-fit:contain}
+#renders img+img{mask-image:linear-gradient(black 86%,transparent)}
+@media(max-width:640px){#renders{padding:12px}#renders strong{font-size:14px}#renders div{grid-template-columns:1fr}#renders img{height:41vh}#renders img+img{height:32vh}}
 </style>
+<dialog id="renders" aria-label="Blender 工程静帧">
+<button>关闭</button><strong>Blender · 工程静帧</strong>
+<div><img alt="知更鸟全身" data-file="blender-full.png"><img alt="知更鸟面部" data-file="blender-close.png"></div>
+</dialog>
 <main><div id="stage"></div>
 <img id="poster" draggable="false" alt="" hidden>
 <div id="title"><small></small><h1></h1><h2></h2><a id="compare" hidden href="https://maracchi-konoenmuda.github.io/12-11-2026-Robin-in-C/" target="_blank" rel="noopener">查看 Robin in C 原版 ↗</a></div>
@@ -71,4 +83,4 @@ main{position:absolute;inset:0}
 <div id="panel"><p id="status" role="status"></p><div id="choices" hidden><a target="_blank" rel="noopener">获取模型</a><button>选择本地 ZIP</button></div></div>
 <input type="file" multiple accept=".zip" hidden>
 </main><div id="original"></div><button id="split" hidden>左右对比</button>
-<script src="catalog.js"></script><script src="model.js?v=3"></script><script src="gallery.js?v=4"></script></html>
+<script src="catalog.js"></script><script src="model.js?v=3"></script><script src="gallery.js?v=5"></script></html>
