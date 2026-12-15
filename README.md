@@ -4,7 +4,7 @@
 
 点击顶部头像切换角色。拖动旋转、滚轮缩放、右键平移，手机支持双指缩放和平移。选择知更鸟时，宽屏桌面可点「左右对比」，同时打开 [Robin in C](https://maracchi-konoenmuda.github.io/12-11-2026-Robin-in-C/)。两个查看器的镜头独立控制。窄屏可直接打开原站。
 
-|角色|配布来源|进入实时模式|
+|角色|配布来源|查看方式|
 |---|---|---|
 |[诺艾尔](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#noelle)|[原版 ZIP](https://activity.hdslb.com/blackboard/static/20240621/d32c2bb79f59192cb072d7bf79b61c6d/ULlGITsyJm.zip)|自动加载或导入|
 |[奥黛塔](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#odette)|[原神](https://www.aplaybox.com/details/model/rYV8y6Ai3yyZ)|自动加载多角度动画，导入原版 ZIP 可启用实时 3D|
@@ -13,7 +13,18 @@
 |[知更鸟](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#robin)|[崩坏：星穹铁道](https://www.aplaybox.com/details/model/ZBeEOboYGD6z)|自动加载或导入|
 |[知更鸟 · FBX](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#hira)|hiragara · Avatar_Female_Size02_Robin_UI|自动加载多角度动画|
 
-选中知更鸟后，左上角的版本菜单可在星穹铁道原版与 hiragara 版之间切换。FBX 版用 Blender 提取骨骼姿势、表情与网格，使用本项目着色器渲染，省略独立的大翅膀与武器。网页只分发渲染结果。
+选中诺艾尔或知更鸟后，可从左上角菜单切换版本。「版本对比」可并排查看正面、侧面、背面或面部，点击图片即可切换。对比图为静态渲染。各版本身高、姿势及镜头取景可能略有差异。
+
+### 新增多角度版本
+
+以下版本只发布渲染画面，直接打开即可操作。支持 48 个水平视角、五种表情、待机、挥手、行礼和缩放。原版 ZIP 导入功能仍只适用于原先登记的五个角色包。
+
+- [诺艾尔 · Cyan小萌新](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#cyan) 与 [诺艾尔 · happiness](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#happy) 分别读取各自 PMX。基础贴图相同，happiness 版使用附带的头发与身体光照贴图控制明暗及高光。原模型编辑为神帝宇。
+- [知更鸟 · 绝区零常服](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#zzz) 和 [知更鸟 · 绝区零皮肤](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#skin) 来自[绝区零配布包](https://www.aplaybox.com/details/model/K2q20MtF0YNd)，模型编辑为杏子酱Kyouko。
+- [知更鸟 · 盐汽水的猫咪](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#salt) 来自[修复版](https://www.aplaybox.com/details/model/I4OFEhRc7dKa)。交互画面使用修复版 PMX 及修订后的脸、肌肤、头发贴图，采用本站着色器。
+- 模型版权归 miHoYo 所有。本项目用于非商业渲染学习，未发布原始模型或贴图。
+
+FBX 版用 Blender 提取骨骼姿势、表情与网格，使用本项目着色器渲染，省略独立的大翅膀与武器。网页只分发渲染结果。
 
 ## 文件与隐私
 

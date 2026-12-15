@@ -4,7 +4,7 @@ function startMotion(){
  const badge=document.createElement('span')
  badge.textContent='多角度动画'
  badge.style.cssText='color:#f7e7c7;align-self:center;font-size:12px;grid-column:1/-1;flex-basis:100%;text-align:left'
- if(id!=='hira')badge.title='导入原版 ZIP 可启用实时 3D'
+ if(id==='odette'||id==='grace')badge.title='导入原版 ZIP 可启用实时 3D'
  for(const key of ['look','hair','light','old','pause'])$('#'+key).remove()
  $('#actions').prepend(badge)
  $('#msg').hidden=true

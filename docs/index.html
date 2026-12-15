@@ -41,20 +41,34 @@ main{position:absolute;inset:0}
  #title:has(#compare:not([hidden]))>*:not(a){display:none}
 }
 @media(max-width:370px){#cast button{padding:3px 2px}#cast img{width:22px;height:22px}}
-#versions{position:absolute;left:4%;top:14%;border:1px solid #edd8a85e;background:#092934db;color:#fff0cd;border-radius:22px;padding:9px 12px;font:inherit;max-width:30%}
-@media(max-width:1120px),(max-height:780px){#versions{left:2%;top:13%;font-size:12px;max-width:36%}#compare{left:auto;right:2%;top:14%}}
-@media(max-width:740px){#versions{top:11%;padding:6px;max-width:39%}#compare{top:12%;width:21%;text-align:center;font-size:11px}}
-@media(max-height:520px){#versions{top:22%}#compare{top:21%}}
+#switcher{position:absolute;left:4%;top:14%;display:flex;gap:6px;align-items:center}
+#switcher[hidden]{display:none}
+#versions,#showGrid{border:1px solid #edd8a85e;background:#092934db;color:#fff0cd;border-radius:22px;padding:8px 12px;font:inherit;cursor:pointer}
+#board{color:#fff6da;background:radial-gradient(ellipse at 50% 36%,#215960,#0a222e);border:1px solid #edd8a864;border-radius:24px;width:min(95vw,1430px);max-height:94dvh;padding:22px}
+#board::backdrop{background:#03151cc9;backdrop-filter:blur(10px)}
+#boardTitle{font-size:20px;letter-spacing:3px}#dismiss{position:absolute;right:18px;top:14px}
+#grid,#poses{display:flex;gap:10px;justify-content:center;margin-top:22px}
+#grid button{flex:1;min-width:0;background:#08212b66;border-radius:17px;padding:0 0 16px;overflow:hidden}
+#grid button[aria-pressed=true]{border-color:#ffdfa4;color:#ffdfa4;background:#fff1c313}
+#grid img{display:block;width:100%;height:min(59vh,36vw);object-fit:contain}
+#grid.faces img{height:min(54vh,23vw)}
+#poses button[aria-pressed=true]{background:#f4e5c4;color:#183338}
+@media(max-width:1120px),(max-height:780px){#switcher{left:2%;top:13%;font-size:12px;flex-direction:column;align-items:start}#compare{left:auto;right:2%;top:14%}}
+@media(max-width:740px){#switcher{top:11%}#versions,#showGrid{padding:6px;max-width:40vw}#compare{top:12%;width:21%;text-align:center;font-size:11px}
+#board{padding:16px 10px}#boardTitle{font-size:16px}#dismiss{top:10px;right:10px;padding:6px 12px}
+#poses button{padding:7px 11px}#grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}#grid img{height:28vh}#grid.faces img{height:21vh}#grid button{font-size:12px;padding-bottom:9px}}
+@media(max-height:520px){#switcher{top:22%;flex-direction:row}#compare{top:21%}}
 </style>
 <main><div id="stage"></div>
 <img id="poster" draggable="false" alt="" hidden>
 <div id="title"><small></small><h1></h1><h2></h2><a id="compare" hidden href="https://maracchi-konoenmuda.github.io/12-11-2026-Robin-in-C/" target="_blank" rel="noopener">查看 Robin in C 原版 ↗</a></div>
 <header><div id="brand"><span>✧</span> 角色图鉴</div><div id="cast"></div><button id="import" title="可选 · 导入原版 ZIP 启用实时 3D">导入 ZIP</button></header>
-<select id="versions" aria-label="知更鸟版本" hidden>
-<option value="robin">星穹铁道 · 原版</option>
-<option value="hira">hiragara · FBX</option>
-</select>
+<div id="switcher" hidden><select id="versions"></select><button id="showGrid">版本对比</button></div>
+<dialog id="board" aria-labelledby="boardTitle">
+<strong id="boardTitle"></strong><button id="dismiss">关闭</button>
+<div id="poses"><button data-pose="turn0">正面</button><button data-pose="turn12">侧面</button><button data-pose="turn24">背面</button><button data-pose="face0">面部</button></div>
+<div id="grid"></div></dialog>
 <div id="panel"><p id="status" role="status"></p><div id="choices" hidden><a target="_blank" rel="noopener">获取模型</a><button>选择本地 ZIP</button></div></div>
 <input type="file" multiple accept=".zip" hidden>
 </main><div id="original"></div><button id="split" hidden>左右对比</button>
-<script src="catalog.js"></script><script src="model.js?v=3"></script><script src="gallery.js?v=3"></script></html>
+<script src="catalog.js"></script><script src="model.js?v=3"></script><script src="gallery.js?v=4"></script></html>
