@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ZIP 本地分卷 · 角色图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#21565b,#071d29);color:#fff6da;font:16px/1.75 system-ui,sans-serif;min-height:100vh;padding:9vh 6vw}main{max-width:620px;margin:auto}small{letter-spacing:.18em;color:#9dc9be}h1{font-weight:500;margin:10px 0}p{color:#c6deda}label,a{display:inline-block;cursor:pointer;border-radius:25px;padding:9px 18px;background:#f4e4c5;color:#153439;text-decoration:none;margin:5px}label:focus-within,a:focus{outline:3px solid #54cacc}input{position:absolute;opacity:0;width:1px}h3{font-size:15px;overflow-wrap:anywhere;font-weight:500}section{border-top:1px solid #ffffff33;margin-top:20px}a.done{background:#83b7aa}
+</style>
+<main><small>角色图鉴　/　文件工具</small><h1>ZIP 本地分卷</h1>
+<p>选择一个或多个 ZIP，在浏览器里按 25 MiB 分卷。文件不会上传，原文件保持不变。逐个保存下方分卷，再将全部分卷发到对话中。</p>
+<label>选择 ZIP 文件<input type="file" multiple accept=".zip"></label><div aria-live="polite"></div></main>
+<script>
+const links=document.querySelector('div'),urls=[]
+document.querySelector('input').onchange=e=>{
+ urls.splice(0).forEach(url=>URL.revokeObjectURL(url))
+ links.replaceChildren()
+ for(const file of e.target.files){
+  const block=document.createElement('section'),heading=document.createElement('h3'),step=25*1024*1024
+  heading.textContent=file.name+' · 共 '+Math.ceil(file.size/step)+' 卷'
+  block.append(heading)
+  for(let i=0;i*step<file.size;i++){
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(file.slice(i*step,(i+1)*step))
+   urls.push(a.href);a.download=file.name+'.'+String(i+1).padStart(3,'0')
+   a.textContent='保存第 '+(i+1)+' 卷'
+   a.onclick=()=>{a.classList.add('done');a.textContent='已点击 · 第 '+(i+1)+' 卷'}
+   block.append(a)
+  }
+  links.append(block)
+ }
+}
+</script></html>
