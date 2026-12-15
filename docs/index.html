@@ -41,12 +41,20 @@ main{position:absolute;inset:0}
  #title:has(#compare:not([hidden]))>*:not(a){display:none}
 }
 @media(max-width:370px){#cast button{padding:3px 2px}#cast img{width:22px;height:22px}}
+#versions{position:absolute;left:4%;top:14%;border:1px solid #edd8a85e;background:#092934db;color:#fff0cd;border-radius:22px;padding:9px 12px;font:inherit;max-width:30%}
+@media(max-width:1120px),(max-height:780px){#versions{left:2%;top:13%;font-size:12px;max-width:36%}#compare{left:auto;right:2%;top:14%}}
+@media(max-width:740px){#versions{top:11%;padding:6px;max-width:39%}#compare{top:12%;width:21%;text-align:center;font-size:11px}}
+@media(max-height:520px){#versions{top:22%}#compare{top:21%}}
 </style>
 <main><div id="stage"></div>
 <img id="poster" draggable="false" alt="" hidden>
 <div id="title"><small></small><h1></h1><h2></h2><a id="compare" hidden href="https://maracchi-konoenmuda.github.io/12-11-2026-Robin-in-C/" target="_blank" rel="noopener">查看 Robin in C 原版 ↗</a></div>
 <header><div id="brand"><span>✧</span> 角色图鉴</div><div id="cast"></div><button id="import" title="可选 · 导入原版 ZIP 启用实时 3D">导入 ZIP</button></header>
+<select id="versions" aria-label="知更鸟版本" hidden>
+<option value="robin">星穹铁道 · 原版</option>
+<option value="hira">hiragara · FBX</option>
+</select>
 <div id="panel"><p id="status" role="status"></p><div id="choices" hidden><a target="_blank" rel="noopener">获取模型</a><button>选择本地 ZIP</button></div></div>
 <input type="file" multiple accept=".zip" hidden>
 </main><div id="original"></div><button id="split" hidden>左右对比</button>
-<script src="catalog.js"></script><script src="model.js"></script><script src="gallery.js?v=2"></script></html>
+<script src="catalog.js"></script><script src="model.js?v=3"></script><script src="gallery.js?v=3"></script></html>

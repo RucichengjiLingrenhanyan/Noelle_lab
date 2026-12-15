@@ -4,7 +4,7 @@ function startMotion(){
  const badge=document.createElement('span')
  badge.textContent='多角度动画'
  badge.style.cssText='color:#f7e7c7;align-self:center;font-size:12px;grid-column:1/-1;flex-basis:100%;text-align:left'
- badge.title='导入原版 ZIP 可启用实时 3D'
+ if(id!=='hira')badge.title='导入原版 ZIP 可启用实时 3D'
  for(const key of ['look','hair','light','old','pause'])$('#'+key).remove()
  $('#actions').prepend(badge)
  $('#msg').hidden=true
@@ -39,7 +39,7 @@ function startMotion(){
     for(const offset of [-1,1]){
      const next=new Image()
      next.fetchPriority='low'
-     next.src=base+'turn'+((index+offset+48)%48)+'.webp'
+     next.src=base+'turn'+((index+offset+48)%48)+'.webp?v=3'
     }
    }
    if(duration)timer=setTimeout(()=>show('idle'),duration)
@@ -49,7 +49,7 @@ function startMotion(){
    if(name==='turn0')parent.loadFailed('画面加载失败',id)
    else{spin=false;show('turn0')}
   }
-  img.src=base+name+'.webp'
+  img.src=base+name+'.webp?v=3'
  }
  function reset(){
   spin=false;angle=x=y=0;size=1;mark(0);mark(0,'nav')
@@ -79,7 +79,10 @@ function startMotion(){
  function zoomBy(factor){
   const next=clamp(size*factor,.55,3.8)
   if(!mode.startsWith('face'))y+=(next-size)*innerHeight*.34
-  size=next;mark(-1);layout()
+  size=next
+  if(mode==='idle'&&next>1.03)show('turn0')
+  if(mode==='turn0'&&next<=1.03&&!spin)show('idle')
+  mark(-1);layout()
  }
  canvas.onwheel=e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*.001))}
  canvas.ondblclick=()=>choose(4)
@@ -102,7 +105,7 @@ function startMotion(){
  }
  // Advance only after the last image loaded, even on a slow connection.
  setInterval(()=>{
-  if(!spin||document.hidden||!shown?.src.endsWith('/'+mode+'.webp'))return
+  if(!spin||document.hidden||!shown?.src.endsWith('/'+mode+'.webp?v=3'))return
   angle++;turn()
  },115)
  choose(0)

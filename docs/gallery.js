@@ -6,6 +6,9 @@ const info={
  grace:['格莉丝','Grace','绝区零 · 白祇重工','https://www.aplaybox.com/details/model/BowfeY5JQE7v'],
  robin:['知更鸟','Robin','崩坏：星穹铁道','https://activity.hdslb.com/blackboard/maxfiles/d0f1584af802138e3e94a47e7d419635/1715061714157.zip']
 }
+info.hira=['知更鸟','Robin','hiragara · FBX','']
+const versions=el('#versions')
+versions.onchange=()=>location.hash=versions.value
 const memory=new Map(),poster=el('#poster'),panel=el('#panel'),choices=el('#choices')
 let active,controller,angle=0,drag
 function saved(id,blob){
@@ -26,6 +29,9 @@ function message(text,options=false){
 }
 function showAngle(){
  const i=((Math.round(angle)%24)+24)%24
+ if(active==='hira'||(angle===0&&['odette','grace'].includes(active))){
+  poster.src='motion/'+active+'/turn'+(2*i)+'.webp?v=3';return
+ }
  poster.src='views/'+active+'/'+i+'.webp'
 }
 poster.onpointerdown=e=>{poster.setPointerCapture(e.pointerId);drag=[e.clientX,angle]}
@@ -61,15 +67,18 @@ function loaded(id){
 async function getArchive(id){return memory.get(id).arrayBuffer()}
 async function select(id){
  if(!Object.hasOwn(info,id))id='noelle'
- compare(false);el("#split").hidden=id!=="robin"
+ const robin=id==='robin'||id==='hira'
+ compare(false);el("#split").hidden=!robin
+ versions.hidden=!robin;versions.value=id
+ el('#choices a').hidden=!info[id][3]
  active=id;controller?.abort();controller=new AbortController()
  const {signal}=controller
  const [cn,en,game,url]=info[id]
  el('#stage').replaceChildren()
  document.title=cn+' · 角色图鉴'
  el('h1').textContent=en;el('h2').textContent=cn;el('small').textContent=game
- el('#compare').hidden=id!=='robin';el('#choices a').href=url
- for(const b of el('#cast').children)b.setAttribute('aria-current',b.dataset.id===id)
+ el('#compare').hidden=!robin;el('#choices a').href=url
+ for(const b of el('#cast').children)b.setAttribute('aria-current',b.dataset.id===(robin?'robin':id))
  angle=0;poster.hidden=false;showAngle();message('正在加载'+cn+'…')
  try{
   let file=memory.get(id)||await saved(id).catch(()=>null)
@@ -88,10 +97,11 @@ async function select(id){
   if(file)memory.set(id,file)
   const frame=document.createElement('iframe')
   frame.title=cn+(motion?' · 多角度动画':' · 3D');frame.allowFullscreen=true;frame.style.opacity='0'
-  frame.src='stage.html?v=2'+(motion?'&mode=motion':'')+'#'+id;el('#stage').replaceChildren(frame)
+  frame.src='stage.html?v=3'+(motion?'&mode=motion':'')+'#'+id;el('#stage').replaceChildren(frame)
  }catch(e){if(!signal.aborted)loadFailed('自动加载失败，请导入本地 ZIP')}
 }
 for(const [id,[name]] of Object.entries(info)){
+ if(id==='hira')continue
  const b=document.createElement('button');b.dataset.id=id
  b.innerHTML='<img alt="" src="views/'+id+'/avatar.webp">'+name
  b.onclick=()=>{if(location.hash==='#'+id)select(id);else location.hash=id}

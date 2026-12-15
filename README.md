@@ -11,6 +11,9 @@
 |[飞霄](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#feixiao)|[崩坏：星穹铁道](https://www.aplaybox.com/details/model/nVopm9KX3HKQ)|默认外套版，自动加载或导入|
 |[格莉丝](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#grace)|[绝区零](https://www.aplaybox.com/details/model/BowfeY5JQE7v)|自动加载多角度动画，导入原版 ZIP 可启用实时 3D|
 |[知更鸟](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#robin)|[崩坏：星穹铁道](https://www.aplaybox.com/details/model/ZBeEOboYGD6z)|自动加载或导入|
+|[知更鸟 · FBX](https://rucichengjilingrenhanyan.github.io/Noelle_lab/#hira)|hiragara · Avatar_Female_Size02_Robin_UI|自动加载多角度动画|
+
+选中知更鸟后，左上角的版本菜单可在星穹铁道原版与 hiragara 版之间切换。FBX 版用 Blender 提取骨骼姿势、表情与网格，使用本项目着色器渲染，省略独立的大翅膀与武器。网页只分发渲染结果。
 
 ## 文件与隐私
 
@@ -30,3 +33,5 @@
 ### 多角度动画
 
 奥黛塔和格莉丝首次访问会自动显示预渲染的待机动画。左右拖动可查看 48 个水平视角，支持缩放、平移、自动旋转、五种正面表情、挥手和行礼。动作会回到正面，旋转时切换为静态姿势。docs/motion.js 只读取 docs/motion 下的 WebP 渲染画面。完整骨骼、俯仰、注视、物理和光照调节需导入对应 ZIP，浏览器保留缓存后会优先加载实时模式。
+
+旋转视图为 1408 × 2560，面部为 1600 × 1600，待机和动作动画为 880 × 1600。待机时放大会自动切换至更高清的静态视图。

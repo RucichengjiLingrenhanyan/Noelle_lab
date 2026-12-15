@@ -44,7 +44,7 @@ canvas.onpointermove=e=>{
 }
 canvas.ondblclick=()=>preset(4)
 function resize(){
- const ratio=Math.min(Math.max(1.2,devicePixelRatio),1.8,(slow?800:1920)/Math.max(innerWidth,innerHeight)),w=canvas.width=$('#stars').width=innerWidth*ratio,h=canvas.height=$('#stars').height=innerHeight*ratio
+ const ratio=Math.min(Math.max(1.2,devicePixelRatio),2,(slow?1080:2880)/Math.max(innerWidth,innerHeight)),w=canvas.width=$('#stars').width=innerWidth*ratio,h=canvas.height=$('#stars').height=innerHeight*ratio
  if(gl)gl.viewport(0,0,w,h);dirty=true
  const c=$('#stars').getContext('2d');c.translate(w/2,h*.494);let seed=45,r=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let i=0;i<330;i++){

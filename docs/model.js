@@ -57,7 +57,7 @@ async function decode(zip,id){
  const images=await Promise.all(names.map(async name=>{
   if(!(name in meta.files))throw Error('缺少贴图 '+name)
   const im=await picture(await entry(zip,meta.files[name]),name)
-  const limit=slow||id==='odette'||innerWidth<700?1024:2048
+  const limit=slow?1536:innerWidth<700?2048:3072
   const factor=limit/Math.max(im.width,im.height)
   if(factor>=1)return im
   const small=await createImageBitmap(im,{resizeWidth:Math.round(im.width*factor),resizeHeight:Math.round(im.height*factor),resizeQuality:'high',premultiplyAlpha:'none'})
